@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erro | Estuda+</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+  <main class="centro">
+    <section class="cartao">
+      <h1>Ops!</h1>
+      <p th:if="${status == 404}">A página que você procura não existe.</p>
+      <p th:unless="${status == 404}">Algo deu errado. Tente novamente mais tarde.</p>
+      <a class="botao" th:href="@{/}">Voltar ao início</a>
+    </section>
+  </main>
+</body>
+</html>
