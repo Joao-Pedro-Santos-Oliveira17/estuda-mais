@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabecalho(titulo)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titulo} + ' | Estuda+'">Estuda+</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+  <!-- O th:action inclui automaticamente o token CSRF -->
+  <form th:fragment="sair" th:action="@{/logout}" method="post">
+    <button class="botao" type="submit">Sair</button>
+  </form>
+</body>
+</html>

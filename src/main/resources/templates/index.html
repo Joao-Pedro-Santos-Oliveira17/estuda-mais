@@ -1,18 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title th:text="${titulo} + ' | Estuda+'">Estuda+</title>
-  <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
+<head th:replace="~{fragments/geral :: cabecalho('Início')}"></head>
 <body>
   <main class="centro">
     <section class="cartao">
       <h1>Estuda<span>+</span></h1>
       <p>Plataforma Organizadora de Estudos</p>
-      <p class="ok">✔ Servidor funcionando</p>
-      <a class="botao" th:href="@{/saude}">Testar conexão com o banco</a>
+      <div class="acoes">
+        <a class="botao" th:href="@{/login}">Entrar</a>
+        <a class="botao botao-claro" th:href="@{/cadastro}">Criar conta</a>
+      </div>
     </section>
   </main>
 </body>

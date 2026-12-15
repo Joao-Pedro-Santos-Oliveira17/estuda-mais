@@ -15,10 +15,35 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    // PROVISÓRIO (Etapa 3): libera todas as rotas. Será substituído na Etapa 4.
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
+        http
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/", "/login", "/cadastro", "/saude", "/error",
+                                 "/css/**", "/js/**", "/img/**").permitAll()
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers("/professor/**").hasRole("PROFESSOR")
+                .requestMatchers("/estudante/**").hasRole("ESTUDANTE")
+                .anyRequest().authenticated()
+            )
+            .formLogin(form -> form
+                .loginPage("/login")
+                .loginProcessingUrl("/login")
+                .usernameParameter("email")
+                .passwordParameter("senha")
+                .defaultSuccessUrl("/", true)   // "/" redireciona para o painel do perfil
+                .failureUrl("/login?erro")
+                .permitAll()
+            )
+            .logout(logout -> logout
+                .logoutUrl("/logout")
+                .logoutSuccessUrl("/login?saiu")
+                .permitAll()
+            )
+            .exceptionHandling(ex -> ex
+                .accessDeniedPage("/acesso-negado")
+            );
+
         return http.build();
     }
 }

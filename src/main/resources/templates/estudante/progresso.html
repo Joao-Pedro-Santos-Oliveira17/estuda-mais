@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${titulo})}"></head>
+<body class="app">
+
+  <th:block th:replace="~{fragments/layout :: menu('progresso')}"></th:block>
+
+  <div class="conteudo">
+    <header th:replace="~{fragments/layout :: topo(${titulo})}"></header>
+
+    <main class="pagina">
+      <section class="saudacao">
+        <h1>Meu progresso</h1>
+        <p>Acompanhe sua evolução e sua produtividade.</p>
+      </section>
+
+      <!-- Sem tarefas -->
+      <article class="card" th:if="${resumo.total == 0}">
+        <p class="vazio">
+          Você ainda não tem tarefas. Cadastre tarefas para acompanhar o seu progresso.
+        </p>
+        <div class="acoes-card">
+          <a class="botao btn-pequeno" th:href="@{/estudante/tarefas/nova}">
+            <i class="bi bi-plus-lg"></i> Nova tarefa
+          </a>
+        </div>
+      </article>
+
+      <th:block th:if="${resumo.total > 0}">
+
+        <!-- Indicadores -->
+        <section class="grade-cards">
+          <article class="card card-indicador">
+            <div class="icone verde"><i class="bi bi-check-circle"></i></div>
+            <div>
+              <div class="numero" th:text="${resumo.concluidas}">0</div>
+              <div class="rotulo">Concluídas</div>
+            </div>
+          </article>
+          <article class="card card-indicador">
+            <div class="icone"><i class="bi bi-hourglass-split"></i></div>
+            <div>
+              <div class="numero" th:text="${resumo.pendentes}">0</div>
+              <div class="rotulo">Pendentes</div>
+            </div>
+          </article>
+          <article class="card card-indicador">
+            <div class="icone vermelho"><i class="bi bi-exclamation-triangle"></i></div>
+            <div>
+              <div class="numero" th:text="${resumo.atrasadas}">0</div>
+              <div class="rotulo">Atrasadas</div>
+            </div>
+          </article>
+          <article class="card card-indicador">
+            <div class="donut" th:style="'--p:' + ${resumo.percentual}">
+              <span th:text="${resumo.percentual} + '%'">0%</span>
+            </div>
+            <div>
+              <div class="rotulo">Progresso geral</div>
+              <small class="rotulo"
+                     th:text="${resumo.concluidas} + ' de ' + ${resumo.total}">0 de 0</small>
+            </div>
+          </article>
+        </section>
+
+        <!-- Produtividade -->
+        <section class="grade-cards">
+          <article class="card card-indicador">
+            <div class="icone"><i class="bi bi-calendar-week"></i></div>
+            <div>
+              <div class="numero" th:text="${resumo.concluidasUltimos7}">0</div>
+              <div class="rotulo">Concluídas nos últimos 7 dias</div>
+            </div>
+          </article>
+          <article class="card card-indicador">
+            <div class="icone"><i class="bi bi-calendar-month"></i></div>
+            <div>
+              <div class="numero" th:text="${resumo.concluidasUltimos30}">0</div>
+              <div class="rotulo">Concluídas nos últimos 30 dias</div>
+            </div>
+          </article>
+          <article class="card card-indicador">
+            <div class="icone verde"><i class="bi bi-stopwatch"></i></div>
+            <div>
+              <div class="numero"
+                   th:text="${resumo.entregaNoPrazoPercentual != null} ? ${resumo.entregaNoPrazoPercentual} + '%' : '—'">—</div>
+              <div class="rotulo">Entregues no prazo</div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Gráficos (preenchidos por progresso.js) -->
+        <section id="progresso" class="grade-listas"
+                 th:attr="data-url-dados=@{/estudante/progresso/dados}">
+          <div class="alerta alerta-erro" id="graficos-erro" hidden>
+            Não foi possível carregar os gráficos. Atualize a página e tente novamente.
+          </div>
+
+          <article class="card">
+            <h3><i class="bi bi-pie-chart"></i> Situação das tarefas</h3>
+            <div class="grafico"><canvas id="grafico-situacao"></canvas></div>
+          </article>
+
+          <article class="card">
+            <h3><i class="bi bi-bar-chart"></i> Concluídas nos últimos 14 dias</h3>
+            <div class="grafico"><canvas id="grafico-dias"></canvas></div>
+          </article>
+        </section>
+
+        <!-- Progresso por matéria -->
+        <article class="card" style="margin-top: 16px;">
+          <h3><i class="bi bi-journal-bookmark"></i> Progresso por matéria</h3>
+
+          <p class="vazio" th:if="${#lists.isEmpty(resumo.materias)}">Nenhuma matéria cadastrada.</p>
+
+          <div class="linha-materia" th:each="m : ${resumo.materias}">
+            <div class="topo-linha">
+              <span>
+                <span class="pontinho" th:style="'background:' + ${m.cor}"></span>
+                <strong th:text="${m.nome}">Matéria</strong>
+              </span>
+              <span class="rotulo" th:if="${m.total > 0}"
+                    th:text="${m.concluidas} + ' de ' + ${m.total} + ' (' + ${m.percentual} + '%)'">0 de 0</span>
+              <span class="rotulo" th:if="${m.total == 0}">Sem tarefas</span>
+            </div>
+            <div class="barra">
+              <div th:style="'width:' + ${m.percentual} + '%;background:' + ${m.cor}"></div>
+            </div>
+          </div>
+        </article>
+      </th:block>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script th:src="@{/js/app.js}"></script>
+  <script th:src="@{/js/progresso.js}"></script>
+</body>
+</html>

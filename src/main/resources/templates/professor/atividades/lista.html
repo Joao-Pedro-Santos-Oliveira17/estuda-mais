@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${titulo})}"></head>
+<body class="app">
+
+  <th:block th:replace="~{fragments/layout :: menu('atividades')}"></th:block>
+
+  <div class="conteudo">
+    <header th:replace="~{fragments/layout :: topo(${titulo})}"></header>
+
+    <main class="pagina">
+      <div class="barra-acoes">
+        <div class="saudacao">
+          <h1>Atividades</h1>
+          <p>Cadastre atividades, trabalhos e provas. Elas chegam sozinhas aos estudantes.</p>
+        </div>
+        <a class="botao" th:href="@{/professor/atividades/nova}">
+          <i class="bi bi-plus-lg"></i> Nova atividade
+        </a>
+      </div>
+
+      <th:block th:replace="~{fragments/layout :: mensagens}"></th:block>
+
+      <form class="filtros card" method="get" th:action="@{/professor/atividades}">
+        <div>
+          <label for="turmaId">Turma</label>
+          <select id="turmaId" name="turmaId">
+            <option value="">Todas</option>
+            <option th:each="t : ${turmas}" th:value="${t.id}" th:text="${t.nome}"
+                    th:selected="${turmaAtual != null and turmaAtual == t.id}">Turma</option>
+          </select>
+        </div>
+        <button class="botao btn-pequeno" type="submit"><i class="bi bi-funnel"></i> Filtrar</button>
+        <a class="botao btn-pequeno botao-claro" th:href="@{/professor/atividades}">Limpar</a>
+      </form>
+
+      <article class="card">
+        <p class="vazio" th:if="${#lists.isEmpty(atividades)}">Nenhuma atividade cadastrada.</p>
+
+        <div class="tabela-rolagem" th:unless="${#lists.isEmpty(atividades)}">
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Turma</th>
+                <th>Tipo</th>
+                <th>Matéria</th>
+                <th>Entrega</th>
+                <th>Concluídas</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="r : ${atividades}">
+                <td th:text="${r.atividade.titulo}">Título</td>
+                <td th:text="${r.atividade.turma.nome}">Turma</td>
+                <td th:text="${r.atividade.tipo.rotulo}">Tipo</td>
+                <td th:text="${r.atividade.disciplina}">Matéria</td>
+                <td th:text="${#temporals.format(r.atividade.dataEntrega, 'dd/MM/yyyy')}">01/01/2026</td>
+                <td th:text="${r.concluidas} + ' de ' + ${r.totalEstudantes}">0 de 0</td>
+                <td>
+                  <div class="acoes-card">
+                    <a class="botao btn-pequeno botao-claro"
+                       th:href="@{/professor/atividades/{id}/editar(id=${r.atividade.id})}">
+                      <i class="bi bi-pencil"></i>
+                    </a>
+                    <form th:action="@{/professor/atividades/{id}/excluir(id=${r.atividade.id})}" method="post"
+                          th:attr="data-confirmar='Excluir a atividade ' + ${r.atividade.titulo} + '? As tarefas dos estudantes também serão excluídas.'">
+                      <button class="botao btn-pequeno btn-perigo" type="submit">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script th:src="@{/js/app.js}"></script>
+</body>
+</html>

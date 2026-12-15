@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titulo} + ' | Estuda+'">Estuda+</title>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+  <!-- MENU LATERAL: muda conforme o perfil -->
+  <th:block th:fragment="menu(ativo)">
+    <div class="menu-fundo" id="menu-fundo"></div>
+    <aside class="menu-lateral" id="menu-lateral">
+      <div class="menu-logo">Estuda<span>+</span></div>
+
+      <nav class="menu-lista">
+        <a class="menu-item" th:classappend="${ativo == 'painel'} ? 'ativo'"
+           th:href="@{${usuarioLogado.painel}}">
+          <i class="bi bi-speedometer2"></i> Painel
+        </a>
+
+        <!-- Estudante -->
+        <th:block th:if="${usuarioLogado.perfil.name() == 'ESTUDANTE'}">
+                    <a class="menu-item" th:classappend="${ativo == 'materias'} ? 'ativo'"
+             th:href="@{/estudante/materias}">
+            <i class="bi bi-journal-bookmark"></i> Matérias
+          </a>
+                    <a class="menu-item" th:classappend="${ativo == 'tarefas'} ? 'ativo'"
+             th:href="@{/estudante/tarefas}">
+            <i class="bi bi-check2-square"></i> Tarefas
+          </a>
+                   <a class="menu-item" th:classappend="${ativo == 'calendario'} ? 'ativo'"
+             th:href="@{/estudante/calendario}">
+            <i class="bi bi-calendar3"></i> Calendário
+          </a>
+                   <a class="menu-item" th:classappend="${ativo == 'lembretes'} ? 'ativo'"
+             th:href="@{/estudante/lembretes}">
+            <i class="bi bi-bell"></i> Lembretes
+            <em class="contador" th:if="${lembretesPendentes != null and lembretesPendentes > 0}"
+                th:text="${lembretesPendentes}">0</em>
+          </a>
+                    <a class="menu-item" th:classappend="${ativo == 'progresso'} ? 'ativo'"
+             th:href="@{/estudante/progresso}">
+            <i class="bi bi-graph-up"></i> Progresso
+          </a>
+                    <a class="menu-item" th:classappend="${ativo == 'turmas'} ? 'ativo'"
+             th:href="@{/estudante/turmas}">
+            <i class="bi bi-people"></i> Turmas
+          </a>
+        </th:block>
+
+        <!-- Professor -->
+        <th:block th:if="${usuarioLogado.perfil.name() == 'PROFESSOR'}">
+                    <a class="menu-item" th:classappend="${ativo == 'turmas'} ? 'ativo'"
+             th:href="@{/professor/turmas}">
+            <i class="bi bi-people"></i> Turmas
+          </a>
+                    <a class="menu-item" th:classappend="${ativo == 'atividades'} ? 'ativo'"
+             th:href="@{/professor/atividades}">
+            <i class="bi bi-clipboard-check"></i> Atividades
+          </a>
+        </th:block>
+
+        <!-- Administrador -->
+        <th:block th:if="${usuarioLogado.perfil.name() == 'ADMIN'}">
+          <span class="menu-item desativado" title="Disponível em breve">
+            <i class="bi bi-person-gear"></i> Usuários <em class="breve">em breve</em>
+          </span>
+        </th:block>
+      </nav>
+
+      <div class="menu-usuario">
+        <strong th:text="${usuarioLogado.nome}">Nome</strong>
+        <small th:text="${usuarioLogado.perfil.name() == 'ADMIN' ? 'Administrador'
+                         : (usuarioLogado.perfil.name() == 'PROFESSOR' ? 'Professor' : 'Estudante')}">Perfil</small>
+        <form th:action="@{/logout}" method="post">
+          <button class="botao" type="submit"><i class="bi bi-box-arrow-right"></i> Sair</button>
+        </form>
+      </div>
+    </aside>
+  </th:block>
+
+  <!-- TOPO -->
+  <header class="topo" th:fragment="topo(titulo)">
+    <button class="btn-menu" id="btn-menu" type="button" aria-label="Abrir menu">
+      <i class="bi bi-list"></i>
+    </button>
+    <h2 th:text="${titulo}">Título</h2>
+  </header>
+  <!-- MENSAGENS DE SUCESSO / ERRO (vindas de redirecionamentos) -->
+  <th:block th:fragment="mensagens">
+    <div class="alerta alerta-sucesso" th:if="${sucesso != null}" th:text="${sucesso}"></div>
+    <div class="alerta alerta-erro" th:if="${erro != null}" th:text="${erro}"></div>
+  </th:block>
+</body>
+</html>

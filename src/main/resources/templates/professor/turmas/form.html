@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${titulo})}"></head>
+<body class="app">
+
+  <th:block th:replace="~{fragments/layout :: menu('turmas')}"></th:block>
+
+  <div class="conteudo">
+    <header th:replace="~{fragments/layout :: topo(${titulo})}"></header>
+
+    <main class="pagina">
+      <article class="card card-formulario">
+        <form class="form" th:action="@{${acao}}" th:object="${turmaForm}" method="post">
+
+          <label for="nome">Nome da turma</label>
+          <input type="text" id="nome" th:field="*{nome}" maxlength="100" autofocus>
+          <span class="erro-campo" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></span>
+
+          <label for="descricao">Descrição (opcional)</label>
+          <textarea id="descricao" th:field="*{descricao}" rows="3" maxlength="255"></textarea>
+          <span class="erro-campo" th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}"></span>
+
+          <div class="acoes-card">
+            <button class="botao" type="submit"><i class="bi bi-check-lg"></i> Salvar</button>
+            <a class="botao botao-claro" th:href="@{/professor/turmas}">Cancelar</a>
+          </div>
+        </form>
+      </article>
+    </main>
+  </div>
+
+  <script th:src="@{/js/app.js}"></script>
+</body>
+</html>

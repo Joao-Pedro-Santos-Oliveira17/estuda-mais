@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${titulo})}"></head>
+<body class="app">
+
+  <th:block th:replace="~{fragments/layout :: menu('painel')}"></th:block>
+
+  <div class="conteudo">
+    <header th:replace="~{fragments/layout :: topo('Painel do Professor')}"></header>
+
+    <main class="pagina">
+      <section class="saudacao">
+        <h1>Olá, <span th:text="${usuarioLogado.nome}">Nome</span>!</h1>
+        <p>Gerencie suas turmas e acompanhe seus estudantes.</p>
+      </section>
+
+      <section class="grade-cards">
+        <article class="card card-indicador">
+          <div class="icone"><i class="bi bi-people"></i></div>
+          <div>
+            <div class="numero" th:text="${totalTurmas}">0</div>
+            <div class="rotulo">Turmas</div>
+          </div>
+        </article>
+        <article class="card card-indicador">
+          <div class="icone verde"><i class="bi bi-mortarboard"></i></div>
+          <div>
+            <div class="numero" th:text="${totalEstudantes}">0</div>
+            <div class="rotulo">Estudantes</div>
+          </div>
+        </article>
+      </section>
+
+      <article class="card">
+        <h3><i class="bi bi-people"></i> Suas turmas</h3>
+
+        <p class="vazio" th:if="${#lists.isEmpty(turmas)}">
+          Você ainda não criou nenhuma turma.
+        </p>
+        <div class="acoes-card" th:if="${#lists.isEmpty(turmas)}">
+          <a class="botao btn-pequeno" th:href="@{/professor/turmas/nova}">
+            <i class="bi bi-plus-lg"></i> Criar turma
+          </a>
+        </div>
+
+        <ul class="lista-tarefas" th:unless="${#lists.isEmpty(turmas)}">
+          <li th:each="r : ${turmas}">
+            <div class="info">
+              <strong th:text="${r.turma.nome}">Turma</strong>
+              <small th:text="'Código ' + ${r.turma.codigoAcesso}">Código</small>
+            </div>
+            <span class="data" th:text="${r.quantidadeEstudantes} + ' estudante(s)'">0 estudante(s)</span>
+            <a class="botao btn-pequeno botao-claro"
+               th:href="@{/professor/turmas/{id}(id=${r.turma.id})}">Ver</a>
+          </li>
+        </ul>
+      </article>
+    </main>
+  </div>
+
+  <script th:src="@{/js/app.js}"></script>
+</body>
+</html>

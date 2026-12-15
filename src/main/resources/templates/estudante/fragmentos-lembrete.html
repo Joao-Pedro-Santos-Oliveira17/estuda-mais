@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <li th:fragment="item(item, classe)">
+    <span class="pontinho" th:style="'background:' + ${item.tarefa.materia.cor}"></span>
+    <div class="info">
+      <strong th:text="${item.tarefa.titulo}">Título</strong>
+      <small th:text="${item.tarefa.materia.nome} + ' · ' + ${item.tarefa.tipo.rotulo} + ' · ' + ${#temporals.format(item.tarefa.dataEntrega, 'dd/MM')}">Matéria</small>
+    </div>
+    <span class="badge" th:classappend="${classe}" th:text="${item.texto}">Hoje</span>
+    <form th:action="@{/estudante/tarefas/{id}/alternar(id=${item.tarefa.id})}" method="post">
+      <input type="hidden" name="origem" value="lembretes">
+      <button class="btn-icone" type="submit" title="Marcar como concluída">
+        <i class="bi bi-circle"></i>
+      </button>
+    </form>
+  </li>
+</body>
+</html>

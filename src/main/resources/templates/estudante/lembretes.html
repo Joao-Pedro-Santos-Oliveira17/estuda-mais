@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${titulo})}"></head>
+<body class="app">
+
+  <th:block th:replace="~{fragments/layout :: menu('lembretes')}"></th:block>
+
+  <div class="conteudo">
+    <header th:replace="~{fragments/layout :: topo(${titulo})}"></header>
+
+    <main class="pagina">
+      <section class="saudacao">
+        <h1>Lembretes</h1>
+        <p>Prazos que merecem a sua atenção.</p>
+      </section>
+
+      <th:block th:replace="~{fragments/layout :: mensagens}"></th:block>
+
+      <article class="card" th:if="${resumo.vazio}">
+        <p class="vazio">
+          <i class="bi bi-emoji-smile"></i> Tudo em dia! Nenhum lembrete no momento.
+        </p>
+      </article>
+
+      <!-- ATRASADAS -->
+      <article class="card secao-lembretes lembrete-atrasado" th:if="${!#lists.isEmpty(resumo.atrasadas)}">
+        <h3>
+          <i class="bi bi-exclamation-triangle"></i> Atrasadas
+          <span class="badge badge-atraso" th:text="${#lists.size(resumo.atrasadas)}">0</span>
+        </h3>
+        <ul class="lista-tarefas">
+          <th:block th:each="i : ${resumo.atrasadas}">
+            <li th:replace="~{estudante/fragmentos-lembrete :: item(${i}, 'badge-atraso')}"></li>
+          </th:block>
+        </ul>
+      </article>
+
+      <!-- HOJE -->
+      <article class="card secao-lembretes lembrete-hoje" th:if="${!#lists.isEmpty(resumo.deHoje)}">
+        <h3>
+          <i class="bi bi-alarm"></i> Para hoje
+          <span class="badge badge-aviso" th:text="${#lists.size(resumo.deHoje)}">0</span>
+        </h3>
+        <ul class="lista-tarefas">
+          <th:block th:each="i : ${resumo.deHoje}">
+            <li th:replace="~{estudante/fragmentos-lembrete :: item(${i}, 'badge-aviso')}"></li>
+          </th:block>
+        </ul>
+      </article>
+
+      <!-- PRÓXIMOS 7 DIAS -->
+      <article class="card secao-lembretes" th:if="${!#lists.isEmpty(resumo.proximos)}">
+        <h3>
+          <i class="bi bi-calendar-event"></i> Próximos 7 dias
+          <span class="badge badge-pendente" th:text="${#lists.size(resumo.proximos)}">0</span>
+        </h3>
+        <ul class="lista-tarefas">
+          <th:block th:each="i : ${resumo.proximos}">
+            <li th:replace="~{estudante/fragmentos-lembrete :: item(${i}, 'badge-pendente')}"></li>
+          </th:block>
+        </ul>
+      </article>
+
+      <!-- AVALIAÇÕES FUTURAS -->
+      <article class="card secao-lembretes" th:if="${!#lists.isEmpty(resumo.avaliacoes)}">
+        <h3>
+          <i class="bi bi-journal-text"></i> Provas e trabalhos nos próximos 30 dias
+          <span class="badge badge-pendente" th:text="${#lists.size(resumo.avaliacoes)}">0</span>
+        </h3>
+        <ul class="lista-tarefas">
+          <th:block th:each="i : ${resumo.avaliacoes}">
+            <li th:replace="~{estudante/fragmentos-lembrete :: item(${i}, 'badge-pendente')}"></li>
+          </th:block>
+        </ul>
+      </article>
+    </main>
+  </div>
+
+  <script th:src="@{/js/app.js}"></script>
+</body>
+</html>

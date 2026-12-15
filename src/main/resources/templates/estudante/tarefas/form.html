@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${titulo})}"></head>
+<body class="app">
+
+  <th:block th:replace="~{fragments/layout :: menu('tarefas')}"></th:block>
+
+  <div class="conteudo">
+    <header th:replace="~{fragments/layout :: topo(${titulo})}"></header>
+
+    <main class="pagina">
+      <article class="card card-formulario">
+        <form class="form" th:action="@{${acao}}" th:object="${tarefaForm}" method="post">
+
+          <label for="titulo">Título</label>
+          <input type="text" id="titulo" th:field="*{titulo}" maxlength="150" autofocus>
+          <span class="erro-campo" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></span>
+
+          <label for="descricao">Descrição (opcional)</label>
+          <textarea id="descricao" th:field="*{descricao}" rows="3" maxlength="1000"></textarea>
+          <span class="erro-campo" th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}"></span>
+
+          <label for="materiaId">Matéria</label>
+          <select id="materiaId" th:field="*{materiaId}">
+            <option value="">Selecione...</option>
+            <option th:each="m : ${materias}" th:value="${m.id}" th:text="${m.nome}">Matéria</option>
+          </select>
+          <span class="erro-campo" th:if="${#fields.hasErrors('materiaId')}" th:errors="*{materiaId}"></span>
+
+          <label for="tipo">Tipo</label>
+          <select id="tipo" th:field="*{tipo}">
+            <option th:each="t : ${tipos}" th:value="${t.name()}" th:text="${t.rotulo}">Tarefa</option>
+          </select>
+          <span class="erro-campo" th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}"></span>
+
+          <label for="dataEntrega">Data de entrega</label>
+          <input type="date" id="dataEntrega" th:field="*{dataEntrega}">
+          <span class="erro-campo" th:if="${#fields.hasErrors('dataEntrega')}" th:errors="*{dataEntrega}"></span>
+
+          <label for="prioridade">Prioridade</label>
+          <select id="prioridade" th:field="*{prioridade}">
+            <option th:each="p : ${prioridades}" th:value="${p.name()}" th:text="${p.rotulo}">Média</option>
+          </select>
+          <span class="erro-campo" th:if="${#fields.hasErrors('prioridade')}" th:errors="*{prioridade}"></span>
+
+          <div class="acoes-card">
+            <button class="botao" type="submit"><i class="bi bi-check-lg"></i> Salvar</button>
+            <a class="botao botao-claro" th:href="@{/estudante/tarefas}">Cancelar</a>
+          </div>
+        </form>
+      </article>
+    </main>
+  </div>
+
+  <script th:src="@{/js/app.js}"></script>
+</body>
+</html>

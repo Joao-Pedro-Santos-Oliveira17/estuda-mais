@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Painel')}"></head>
+<body class="app">
+
+  <th:block th:replace="~{fragments/layout :: menu('painel')}"></th:block>
+
+  <div class="conteudo">
+    <header th:replace="~{fragments/layout :: topo('Painel do Administrador')}"></header>
+
+    <main class="pagina">
+      <section class="saudacao">
+        <h1>Olá, <span th:text="${usuarioLogado.nome}">Nome</span>!</h1>
+        <p>Perfil: Administrador</p>
+      </section>
+
+      <article class="card">
+        <h3><i class="bi bi-tools"></i> Em construção</h3>
+        <p class="vazio">O gerenciamento de usuários será implementado na Etapa 7.</p>
+      </article>
+    </main>
+  </div>
+
+  <script th:src="@{/js/app.js}"></script>
+</body>
+</html>

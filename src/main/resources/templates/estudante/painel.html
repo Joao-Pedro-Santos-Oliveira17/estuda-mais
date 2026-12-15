@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Painel')}"></head>
+<body class="app">
+
+  <th:block th:replace="~{fragments/layout :: menu('painel')}"></th:block>
+
+  <div class="conteudo">
+    <header th:replace="~{fragments/layout :: topo('Painel do Estudante')}"></header>
+
+    <main class="pagina">
+
+      <section class="saudacao">
+        <h1 th:text="${resumo.saudacao} + '!'">Bom dia!</h1>
+        <p>Veja como estão os seus estudos.</p>
+      </section>
+            <a class="banner-aviso" th:if="${lembretesPendentes > 0}" th:href="@{/estudante/lembretes}">
+        <i class="bi bi-bell-fill"></i>
+        <span>
+          <strong th:text="${lembretesPendentes}">0</strong>
+          tarefa(s) atrasada(s) ou com prazo até amanhã. Ver lembretes
+        </span>
+      </a>
+      <!-- Indicadores -->
+      <section class="grade-cards">
+        <article class="card card-indicador">
+          <div class="icone"><i class="bi bi-hourglass-split"></i></div>
+          <div>
+            <div class="numero" th:text="${resumo.pendentes}">0</div>
+            <div class="rotulo">Tarefas pendentes</div>
+          </div>
+        </article>
+
+        <article class="card card-indicador">
+          <div class="icone verde"><i class="bi bi-check-circle"></i></div>
+          <div>
+            <div class="numero" th:text="${resumo.concluidas}">0</div>
+            <div class="rotulo">Tarefas concluídas</div>
+          </div>
+        </article>
+
+        <article class="card card-indicador">
+          <div class="icone vermelho"><i class="bi bi-exclamation-triangle"></i></div>
+          <div>
+            <div class="numero" th:text="${resumo.atrasadas}">0</div>
+            <div class="rotulo">Tarefas atrasadas</div>
+          </div>
+        </article>
+
+        <article class="card card-indicador">
+          <div class="donut" th:style="'--p:' + ${resumo.percentual}">
+            <span th:text="${resumo.percentual} + '%'">0%</span>
+          </div>
+          <div>
+            <div class="rotulo">Progresso geral</div>
+            <small class="rotulo"
+                   th:text="${resumo.concluidas} + ' de ' + ${resumo.total} + ' concluídas'">0 de 0</small>
+          </div>
+        </article>
+      </section>
+
+      <!-- Listas -->
+      <section class="grade-listas">
+
+        <article class="card">
+          <h3><i class="bi bi-journal-text"></i> Próximas provas</h3>
+          <ul class="lista-tarefas" th:unless="${#lists.isEmpty(resumo.proximasProvas)}">
+            <li th:each="t : ${resumo.proximasProvas}">
+              <span class="pontinho" th:style="'background:' + ${t.materia.cor}"></span>
+              <div class="info">
+                <strong th:text="${t.titulo}">Título</strong>
+                <small th:text="${t.materia.nome}">Matéria</small>
+              </div>
+              <span class="data" th:text="${#temporals.format(t.dataEntrega, 'dd/MM')}">01/01</span>
+            </li>
+          </ul>
+          <p class="vazio" th:if="${#lists.isEmpty(resumo.proximasProvas)}">
+            Nenhuma prova agendada.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3><i class="bi bi-calendar-check"></i> Próximas atividades</h3>
+          <ul class="lista-tarefas" th:unless="${#lists.isEmpty(resumo.proximasAtividades)}">
+            <li th:each="t : ${resumo.proximasAtividades}">
+              <span class="pontinho" th:style="'background:' + ${t.materia.cor}"></span>
+              <div class="info">
+                <strong th:text="${t.titulo}">Título</strong>
+                <small th:text="${t.materia.nome}">Matéria</small>
+              </div>
+              <span class="data" th:text="${#temporals.format(t.dataEntrega, 'dd/MM')}">01/01</span>
+            </li>
+          </ul>
+          <p class="vazio" th:if="${#lists.isEmpty(resumo.proximasAtividades)}">
+            Nenhuma atividade pendente. Bom trabalho!
+          </p>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <script th:src="@{/js/app.js}"></script>
+</body>
+</html>
